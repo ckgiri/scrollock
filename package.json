@@ -1,0 +1,77 @@
+{
+  "name": "scrollock",
+  "version": "1.0.0",
+  "description": "Lock page scrolling while a modal, drawer or menu is open. Works on iOS Safari, no layout shift, nested scroll areas still scroll. Tiny, zero dependencies, any framework, and a drop-in replacement for body-scroll-lock.",
+  "keywords": [
+    "scroll-lock",
+    "body-scroll-lock",
+    "lock-scroll",
+    "no-scroll",
+    "prevent-scroll",
+    "disable-scroll",
+    "modal",
+    "dialog",
+    "drawer",
+    "overlay",
+    "ios",
+    "safari",
+    "overflow",
+    "scrollbar"
+  ],
+  "homepage": "https://github.com/ckgiri/scrollock#readme",
+  "bugs": {
+    "url": "https://github.com/ckgiri/scrollock/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/scrollock.git"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test \"test/*.test.js\"",
+    "test:coverage": "npm run build && node --test --experimental-test-coverage --test-coverage-include=\"dist/**\" --test-coverage-lines=95 --test-coverage-branches=90 --test-coverage-functions=100 \"test/*.test.js\"",
+    "test:browser": "npm run build && node test/browser/run.mjs",
+    "size": "npm run build && node scripts/size.mjs",
+    "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only",
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm run test:coverage && npm run size && npm run check:package",
+    "prepublishOnly": "npm run check"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "jsdom": "^31.0.1",
+    "playwright-core": "^1.65.2",
+    "prettier": "^3.10.2",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

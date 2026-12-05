@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#042f2e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.18" cy="0.25" r="0.6">
+      <stop offset="0" stop-color="#14b8a6" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#14b8a6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <g transform="translate(84 70) scale(3.3)">
+    <rect x="2" y="2" width="60" height="60" rx="14" fill="#0f766e"/>
+    <path d="M23 28v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <rect x="15" y="27" width="34" height="25" rx="6" fill="#fff"/>
+    <g stroke="#0f766e" stroke-width="3.5" stroke-linecap="round">
+      <path d="M22 35.5h20"/>
+      <path d="M22 43.5h13"/>
+    </g>
+  </g>
+
+  <g font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <text x="96" y="440" font-size="104" font-weight="800" letter-spacing="-2" fill="#fff">scrollock</text>
+    <text x="98" y="500" font-size="40" font-weight="600" fill="#ccfbf1">Stop the page from scrolling behind your modal</text>
+    <text x="98" y="566" font-size="27" font-weight="400" fill="#5eead4">iOS Safari · no layout shift · nested scroll areas · 1.2 kB · drop-in for body-scroll-lock</text>
+  </g>
+
+  <g font-family="Consolas, 'SFMono-Regular', Menlo, monospace" font-size="22" xml:space="preserve">
+    <rect x="640" y="78" width="590" height="250" rx="12" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/>
+    <text x="664" y="122" fill="#5eead4">import <tspan fill="#fff">{ lock }</tspan> from <tspan fill="#fde68a">'scrollock'</tspan>;</text>
+    <text x="664" y="180" fill="#5eead4">const <tspan fill="#fff">unlock = lock(modal);</tspan></text>
+    <text x="664" y="216" fill="#94a3b8">// the page stays put, the modal scrolls</text>
+    <text x="664" y="274" fill="#fff">unlock();</text>
+    <text x="664" y="306" fill="#94a3b8">// back where you were, nothing jumps</text>
+  </g>
+</svg>
